@@ -18,7 +18,7 @@ public class StrConsumerListener {
         log.info("CREATE ::: Receive message {}", message);
     }
 
-    @KafkaListener(groupId = "group-1", topics = "str-topic", containerFactory = "strContainerFactory")
+    @KafkaListener(groupId = "group-1", topics = "str-topic", containerFactory = "validMessageContainerFactory")
     public void log(String message){
         log.info("LOG ::: Receive message {}", message);
     }
