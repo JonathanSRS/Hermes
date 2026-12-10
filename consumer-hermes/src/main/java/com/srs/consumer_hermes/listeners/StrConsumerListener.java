@@ -1,5 +1,6 @@
 package com.srs.consumer_hermes.listeners;
 
+import com.srs.consumer_hermes.custom.StrinConsumerCustomListener;
 import lombok.extern.log4j.Log4j2;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.kafka.annotation.KafkaListener;
@@ -22,7 +23,7 @@ public class StrConsumerListener {
         log.info("LOG ::: Receive message {}", message);
     }
 
-    @KafkaListener(groupId = "group-2", topics = "str-topic", containerFactory = "strContainerFactory")
+    @StrinConsumerCustomListener(groupId = "group-2")
     public void history(String message){
         log.info("HISTORY ::: Receive message {}", message);
     }
