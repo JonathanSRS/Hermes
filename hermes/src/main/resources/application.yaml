@@ -1,7 +1,7 @@
 server:
-  port: 8087
+  port: ${PORT:8087}
 spring:
   application:
     name: hermes
   kafka:
-    bootstrap-servers: localhost:29092
+    bootstrap-servers: ${KAFKA_HOST:localhost:29092}
