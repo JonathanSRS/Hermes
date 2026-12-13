@@ -1,7 +1,8 @@
 package com.srs.hermes.resources.impl;
 
-import com.srs.hermes.model.JsonModel;
+import com.srs.hermes.resources.JsonRequest;
 import com.srs.hermes.resources.JsonResource;
+import com.srs.hermes.services.impl.GerarIdServiceImpl;
 import com.srs.hermes.services.impl.JsonProducerServiceImpl;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -17,10 +18,13 @@ import org.springframework.web.bind.annotation.RestController;
 public class JsonResouceImpl implements JsonResource {
 
     private final JsonProducerServiceImpl jsonProducerServiceImpl;
+    private final GerarIdServiceImpl gerarIdService;
 
     @Override
     @PostMapping
-    public ResponseEntity<JsonModel> model(@RequestBody JsonModel model) {
+    public ResponseEntity<?> model(@RequestBody JsonRequest request) {
+
+        var model = gerarIdService.gerarID(request);
         jsonProducerServiceImpl.sendJson(model);
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
